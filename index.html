@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RSP-121 Exam 1 Quiz</title>
+<meta name="description" content="Practice quiz for RSP-121 Written Exam 1, based on Egan's Fundamentals of Respiratory Care, 13th edition.">
+<style>
+  :root {
+    --bg: #f6f5f1;
+    --card: #ffffff;
+    --ink: #1d2433;
+    --muted: #5d6677;
+    --line: #e2e0d8;
+    --accent: #1f5f8b;
+    --accent-soft: #e5eef5;
+    --good: #1e7a4c;
+    --good-soft: #e3f3ea;
+    --bad: #b3372f;
+    --bad-soft: #fbe9e7;
+    --shadow: 0 1px 2px rgba(20, 30, 50, .06), 0 4px 16px rgba(20, 30, 50, .05);
+    --radius: 14px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12161d;
+      --card: #1b2029;
+      --ink: #e8ebf0;
+      --muted: #9aa3b2;
+      --line: #2c333f;
+      --accent: #6aaee0;
+      --accent-soft: #1d2d3c;
+      --good: #5cc98f;
+      --good-soft: #17301f;
+      --bad: #f0857c;
+      --bad-soft: #3a1d1b;
+      --shadow: none;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 28px 18px 60px; }
+  header.top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
+  .brand { font-weight: 700; letter-spacing: .02em; font-size: 15px; color: var(--muted); text-transform: uppercase; }
+  .brand b { color: var(--accent); }
+  h1 { font-size: clamp(26px, 5vw, 34px); line-height: 1.15; margin: 0 0 8px; letter-spacing: -.01em; }
+  .lede { color: var(--muted); margin: 0 0 26px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px; }
+  .section-label { font-size: 13px; font-weight: 650; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 10px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+  .chip {
+    border: 1.5px solid var(--line); background: transparent; color: var(--ink);
+    padding: 8px 12px; border-radius: 999px; font: inherit; font-size: 14.5px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 8px; transition: border-color .15s, background .15s;
+  }
+  .chip .n { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .chip[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+  .chip[aria-pressed="true"]::before { content: "\2713"; color: var(--accent); font-weight: 700; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .seg { display: inline-flex; border: 1.5px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .seg button { border: 0; background: transparent; color: var(--ink); padding: 8px 14px; font: inherit; font-size: 14.5px; cursor: pointer; }
+  .seg button + button { border-left: 1.5px solid var(--line); }
+  .seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  .btn {
+    border: 0; background: var(--accent); color: #fff; font: inherit; font-weight: 600;
+    padding: 12px 20px; border-radius: 10px; cursor: pointer; transition: filter .15s, opacity .15s;
+  }
+  .btn:hover { filter: brightness(1.08); }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .btn.ghost { background: transparent; color: var(--accent); border: 1.5px solid var(--line); }
+  .link { background: none; border: 0; color: var(--accent); font: inherit; cursor: pointer; padding: 0; text-decoration: underline; text-underline-offset: 3px; }
+  .start-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
+  .hint { color: var(--muted); font-size: 14px; }
+  .best { margin-top: 18px; font-size: 14px; color: var(--muted); }
+
+  /* Quiz */
+  .progress { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .bar { flex: 1; height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; }
+  .bar > i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .25s; }
+  .tag { display: inline-block; font-size: 12.5px; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 3px 9px; border-radius: 6px; margin-bottom: 12px; }
+  .q { font-size: 19px; font-weight: 600; line-height: 1.4; margin: 0 0 18px; }
+  .opts { display: grid; gap: 10px; }
+  .opt {
+    display: flex; gap: 12px; align-items: flex-start; text-align: left;
+    border: 1.5px solid var(--line); background: var(--card); color: var(--ink);
+    padding: 13px 14px; border-radius: 11px; font: inherit; cursor: pointer; transition: border-color .12s, background .12s;
+  }
+  .opt:hover:not(:disabled) { border-color: var(--accent); }
+  .opt .k {
+    flex: none; width: 26px; height: 26px; border-radius: 7px; border: 1.5px solid var(--line);
+    display: grid; place-items: center; font-size: 13px; font-weight: 700; color: var(--muted);
+  }
+  .opt:disabled { cursor: default; }
+  .opt.correct { border-color: var(--good); background: var(--good-soft); }
+  .opt.correct .k { border-color: var(--good); color: var(--good); }
+  .opt.wrong { border-color: var(--bad); background: var(--bad-soft); }
+  .opt.wrong .k { border-color: var(--bad); color: var(--bad); }
+  .feedback { margin-top: 16px; padding: 14px 16px; border-radius: 11px; border-left: 4px solid var(--good); background: var(--good-soft); }
+  .feedback.bad { border-left-color: var(--bad); background: var(--bad-soft); }
+  .feedback strong { display: block; margin-bottom: 4px; }
+  .feedback .src { display: block; margin-top: 8px; font-size: 13px; color: var(--muted); }
+  .quiz-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; gap: 12px; }
+
+  /* Results */
+  .score { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; margin-bottom: 20px; }
+  .ring { --p: 0; width: 112px; height: 112px; border-radius: 50%; display: grid; place-items: center;
+    background: conic-gradient(var(--accent) calc(var(--p) * 1%), var(--line) 0); }
+  .ring > span { width: 90px; height: 90px; border-radius: 50%; background: var(--card); display: grid; place-items: center; font-size: 26px; font-weight: 750; font-variant-numeric: tabular-nums; }
+  .score h2 { margin: 0 0 4px; font-size: 24px; }
+  .score p { margin: 0; color: var(--muted); }
+  table.break { width: 100%; border-collapse: collapse; font-size: 15px; margin: 6px 0 22px; }
+  table.break th, table.break td { padding: 9px 6px; border-bottom: 1px solid var(--line); text-align: left; }
+  table.break th { font-size: 12.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 650; }
+  table.break td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .mini { display: inline-block; width: 70px; height: 6px; background: var(--line); border-radius: 99px; vertical-align: middle; margin-left: 8px; overflow: hidden; }
+  .mini > i { display: block; height: 100%; background: var(--accent); }
+  .missed { display: grid; gap: 12px; margin-top: 8px; }
+  .miss { border: 1px solid var(--line); border-radius: 11px; padding: 14px 16px; }
+  .miss .mq { font-weight: 600; margin-bottom: 6px; }
+  .miss .ma { font-size: 14.5px; }
+  .miss .ma .y { color: var(--bad); }
+  .miss .ma .c { color: var(--good); font-weight: 600; }
+  .miss .me { font-size: 14px; color: var(--muted); margin-top: 6px; }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+  footer { margin-top: 34px; font-size: 13px; color: var(--muted); text-align: center; }
+  .hidden { display: none !important; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  @media (max-width: 520px) {
+    .card { padding: 18px 16px; }
+    .q { font-size: 17.5px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><b>RSP-121</b> &middot; Written Exam 1</div>
+    <button class="link hidden" id="homeBtn" type="button">Quit to menu</button>
+  </header>
+
+  <!-- START -->
+  <section id="start">
+    <h1>Exam 1 practice quiz</h1>
+    <p class="lede">Questions drawn from your review sheet, with answers and page numbers from Egan's Fundamentals of Respiratory Care, 13th edition. Pick the chapters you want and go.</p>
+    <div class="card">
+      <p class="section-label">Chapters</p>
+      <div class="chips" id="chips"></div>
+      <p class="section-label">Number of questions</p>
+      <div class="seg" id="countSeg" role="group" aria-label="Number of questions">
+        <button type="button" data-n="10">10</button>
+        <button type="button" data-n="25" aria-pressed="true">25</button>
+        <button type="button" data-n="50">50</button>
+        <button type="button" data-n="0">All</button>
+      </div>
+      <div class="start-foot">
+        <span class="hint" id="poolHint"></span>
+        <button class="btn" id="startBtn" type="button">Start quiz</button>
+      </div>
+      <div class="best" id="bestLine"></div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="hidden">
+    <div class="progress"><span id="pText">1 / 10</span><div class="bar"><i id="pBar"></i></div><span id="sText">0 correct</span></div>
+    <div class="card">
+      <span class="tag" id="qTag"></span>
+      <p class="q" id="qText"></p>
+      <div class="opts" id="opts"></div>
+      <div id="fb" class="feedback hidden" role="status" aria-live="polite"></div>
+      <div class="quiz-foot">
+        <span class="hint">Keys: 1&ndash;4 to answer, Enter for next</span>
+        <button class="btn" id="nextBtn" type="button" disabled>Next</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="results" class="hidden">
+    <div class="card">
+      <div class="score">
+        <div class="ring" id="ring"><span id="ringPct">0%</span></div>
+        <div>
+          <h2 id="rHead">Done</h2>
+          <p id="rSub"></p>
+        </div>
+      </div>
+      <p class="section-label">By chapter</p>
+      <table class="break"><thead><tr><th>Chapter</th><th style="text-align:right">Score</th></tr></thead><tbody id="breakBody"></tbody></table>
+      <div id="missWrap">
+        <p class="section-label">Review what you missed</p>
+        <div class="missed" id="missed"></div>
+      </div>
+      <div class="actions">
+        <button class="btn" id="retryMissed" type="button">Retry missed questions</button>
+        <button class="btn ghost" id="again" type="button">New quiz</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>Page numbers refer to Egan's Fundamentals of Respiratory Care, 13th ed. (2025). Where your instructor's numbers differ, go with your instructor.</footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var CHAPTERS = [
+    { id: "ic", name: "Infection Control" },
+    { id: "ba", name: "Bedside Assessment" },
+    { id: "hu", name: "Humidity & Bland Aerosol" },
+    { id: "mg", name: "Medical Gas Therapy" },
+    { id: "le", name: "Lung Expansion & Airway Care" },
+    { id: "ad", name: "Aerosol Drug Therapy" }
+  ];
+
+  // Each question: c = chapter, q = question, o = options (first is correct), e = explanation, p = Egan page
+  var BANK = [
+    // ---------- Infection Control ----------
+    { c: "ic", q: "According to Egan, what is the single most important step to prevent the spread of infection?", o: ["Hand hygiene", "Wearing gloves for all patient contact", "Isolating every patient with a cough", "Changing ventilator circuits daily"], e: "Egan calls hand hygiene the single most important step. Gloves never replace it: hand hygiene is done before and after patient contact even when gloves are worn.", p: "48" },
+    { c: "ic", q: "When washing with soap and water, Egan says hands should be washed for at least:", o: ["15 seconds", "5 seconds", "60 seconds", "2 minutes"], e: "Wash with plain or antiseptic soap and water for at least 15 seconds.", p: "50" },
+    { c: "ic", q: "Your hands are not visibly soiled. Which hand hygiene method does Egan prefer?", o: ["An alcohol-based product", "Plain soap and water", "Sterile gloves without washing", "A chlorhexidine soak for 2 minutes"], e: "Without visible soiling, alcohol-based gels, rinses or foams are preferred. Visibly soiled hands need soap and water.", p: "50" },
+    { c: "ic", q: "An infection a patient develops in the hospital that was not present on admission is called:", o: ["Nosocomial (healthcare-associated)", "Community onset", "Congenital", "Endemic"], e: "Infections that develop in the hospital are hospital-acquired (HAI) or nosocomial infections. Those that develop outside are community onset.", p: "47" },
+    { c: "ic", q: "Which of these is NOT one of Egan's five major routes of pathogen transmission?", o: ["Thermal", "Contact", "Common vehicle", "Vector borne"], e: "The five routes are contact, droplet, airborne, common vehicle and vector borne.", p: "64.e1" },
+    { c: "ic", q: "Tuberculosis, measles and chickenpox are spread mainly by which route?", o: ["Airborne (droplet nuclei)", "Droplet", "Vector borne", "Common vehicle"], e: "These tiny droplet nuclei stay suspended and travel through a room, so they need airborne infection isolation and a respirator such as an N95.", p: "49" },
+    { c: "ic", q: "For a patient with influenza on droplet precautions, caregivers should wear a surgical mask when within:", o: ["3 feet of the patient", "10 feet of the patient", "The doorway only", "No mask is needed for droplet precautions"], e: "Influenza spreads by droplets. Patients are separated by at least 3 feet, and caregivers wear surgical masks within 3 feet or when entering the room.", p: "54" },
+    { c: "ic", q: "You are about to suction a patient with pneumonia. Which PPE is most appropriate?", o: ["Gloves, gown, mask and eye protection", "Gloves only", "Mask only", "No PPE unless the patient is on isolation"], e: "Standard precautions: masks, goggles or a face shield are required for any procedure that can splash or spray secretions, and suctioning does.", p: "64.e1" },
+    { c: "ic", q: "Which bleach dilution is the standard answer for cleaning a blood spill?", o: ["1:10 (1 part bleach to 9 parts water)", "1:1", "1:1,000", "Undiluted bleach"], e: "1:10 is the CDC standard for blood spills, mixed fresh. Egan does not give a blood-spill dilution; its only bleach figure (1:50) is for home-care equipment, p. 1306.", p: "CDC" },
+    { c: "ic", q: "Which respiratory care equipment has the greatest potential to spread infection?", o: ["Large-volume nebulizers", "Nasal cannulas", "Incentive spirometers", "Pulse oximeter probes"], e: "Large-volume nebulizers create aerosols that can carry bacteria deep into the lungs.", p: "64.e1" },
+    { c: "ic", q: "Which fluid must be used for tracheal suctioning and for filling nebulizers?", o: ["Sterile fluid", "Tap water", "Distilled water from any open container", "Any fluid if it is boiled"], e: "Sterile fluids must always be used for tracheal suctioning and to fill nebulizers and humidifiers.", p: "64.e1" },
+    { c: "ic", q: "Standard precautions should be used for:", o: ["All patients, regardless of diagnosis", "Only patients with known HIV or hepatitis", "Only patients in isolation", "Only patients with open wounds"], e: "Standard precautions apply to every patient, whatever the diagnosis or infection status.", p: "64.e1" },
+    { c: "ic", q: "High-level disinfection kills vegetative organisms but cannot reliably kill:", o: ["Bacterial spores", "Viruses", "Gram-negative bacteria", "Fungi"], e: "Only sterilization destroys spores. Cleaning must always come first, or later processing won't work.", p: "64.e1" },
+
+    // ---------- Bedside Assessment ----------
+    { c: "ba", q: "A COPD patient has an abnormally increased anteroposterior (AP) chest diameter. This is called:", o: ["Barrel chest", "Pectus excavatum", "Pectus carinatum", "Kyphoscoliosis"], e: "Barrel chest is associated with emphysema: air trapping and hyperinflation make the ribs more horizontal.", p: "325" },
+    { c: "ba", q: "A sunken (depressed) sternum seen on inspection is called:", o: ["Pectus excavatum", "Pectus carinatum", "Barrel chest", "Flail chest"], e: "Pectus excavatum is a depression of part or all of the sternum (funnel chest). Pectus carinatum is a protruding sternum (pigeon chest).", p: "325" },
+    { c: "ba", q: "An abnormally protruding sternum is called:", o: ["Pectus carinatum", "Pectus excavatum", "Kyphosis", "Scoliosis"], e: "Pectus carinatum = sternum sticks out (pigeon chest).", p: "325" },
+    { c: "ba", q: "Jugular venous distention (JVD) most commonly indicates:", o: ["Right heart failure (cor pulmonale)", "Hypovolemia", "Asthma", "Left-sided pneumonia"], e: "JVD reflects high venous pressure in the right heart. It is common in chronic hypoxemia that leads to right heart failure, often with pedal edema.", p: "324" },
+    { c: "ba", q: "JVD is present when the jugular vein can be seen more than how far above the sternal angle?", o: ["4 cm", "1 cm", "10 cm", "Any visible vein is JVD"], e: "Egan defines JVD as an enlarged jugular vein visible more than 4 cm above the sternal angle.", p: "324" },
+    { c: "ba", q: "Shortness of breath that comes on when lying down and eases when sitting up is called:", o: ["Orthopnea", "Eupnea", "Bradypnea", "Apnea"], e: "Orthopnea is common in CHF, mitral valve disease and bilateral diaphragm paralysis.", p: "315" },
+    { c: "ba", q: "According to Egan, tachypnea is a respiratory rate greater than:", o: ["20 breaths/min", "12 breaths/min", "16 breaths/min", "30 breaths/min"], e: "Tachypnea > 20 breaths/min. Causes include exertion, fever, hypoxemia, metabolic acidosis, anxiety and pain.", p: "322" },
+    { c: "ba", q: "According to Egan, bradypnea is a respiratory rate less than:", o: ["10 breaths/min", "12 breaths/min", "16 breaths/min", "6 breaths/min"], e: "Bradypnea < 10 breaths/min; causes include brain injury, hypothermia, opioids and anesthetics.", p: "322" },
+    { c: "ba", q: "What is Egan's normal resting adult respiratory rate?", o: ["12 to 18 breaths/min", "6 to 10 breaths/min", "20 to 30 breaths/min", "30 to 40 breaths/min"], e: "Normal resting adult rate is 12 to 18 breaths/min.", p: "322" },
+    { c: "ba", q: "Apnea means:", o: ["No breathing", "Normal breathing", "Fast, deep breathing", "Difficult breathing"], e: "Apnea is the absence of breathing (e.g., cardiac arrest, narcotic overdose). Dyspnea is the feeling of difficult breathing.", p: "327" },
+    { c: "ba", q: "How does pursed-lip breathing help a COPD patient?", o: ["It creates back pressure that keeps small airways from collapsing early", "It increases the respiratory rate", "It raises PaCO2 to stimulate breathing", "It dries airway secretions"], e: "Resistance at the lips creates slight back pressure in the small airways, preventing premature collapse and allowing more complete emptying.", p: "323" },
+    { c: "ba", q: "Increased tactile fremitus over one area most likely indicates:", o: ["Consolidation, such as pneumonia", "Pneumothorax", "Pleural effusion", "Emphysema"], e: "Consolidated tissue transmits vibration better. Fremitus is absent if the consolidated area's airway is blocked.", p: "328" },
+    { c: "ba", q: "Decreased tactile fremitus would be expected with:", o: ["Pneumothorax", "Lobar pneumonia", "Consolidation with an open airway", "None of these; fremitus never decreases"], e: "Air or fluid in the pleural space (pneumothorax, pleural effusion), hyperinflation and obesity all reduce fremitus.", p: "328" },
+    { c: "ba", q: "A dull percussion note is most consistent with:", o: ["Pleural effusion", "Pneumothorax", "Asthma exacerbation", "COPD"], e: "Dullness comes from increased tissue density or fluid: atelectasis, consolidation, pleural effusion, hemothorax.", p: "329" },
+    { c: "ba", q: "Hyperresonance on percussion suggests:", o: ["Pneumothorax or hyperinflation", "Atelectasis", "Pleural effusion", "Consolidation"], e: "Too much air (COPD, asthma exacerbation or gas in the pleural space) gives a hyperresonant note.", p: "329" },
+    { c: "ba", q: "While auscultating, you hear \"E to A\" egophony over one area. This indicates:", o: ["Consolidation", "Pneumothorax", "Normal lung", "Hyperinflation"], e: "Consolidated lung transmits voice sounds more clearly. Egan describes it as a spoken long \"A\" heard as \"E\"; either way it means consolidation.", p: "331" },
+    { c: "ba", q: "High-pitched, musical sounds heard mostly on expiration (polyphonic) are:", o: ["Wheezes, from airway narrowing such as asthma", "Fine crackles", "Pleural friction rub", "Stridor"], e: "Expiratory wheezing indicates intrathoracic airway constriction typical of obstructive disease. Polyphonic wheezing suggests many narrowed airways, as in asthma.", p: "331" },
+    { c: "ba", q: "Loud inspiratory stridor most likely indicates:", o: ["Upper airway narrowing above the glottis", "Fluid in the alveoli", "Pleural inflammation", "Lower airway bronchospasm only"], e: "Inspiratory stridor = narrowing above the glottis (croup, post-extubation edema). Expiratory stridor points to the lower trachea.", p: "330" },
+    { c: "ba", q: "Fine, late inspiratory crackles suggest:", o: ["Atelectasis opening up or pulmonary fibrosis", "Bronchospasm", "Upper airway obstruction", "Pleurisy"], e: "Fine late inspiratory crackles come from collapsed alveoli popping open or from restrictive disease such as fibrosis.", p: "331" },
+    { c: "ba", q: "A creaking, grating sound localized to one spot, not changed by coughing, is a:", o: ["Pleural friction rub", "Coarse crackle", "Wheeze", "Rhonchus"], e: "Inflamed pleura rub together. It sounds like coarse crackles, but coughing doesn't change it.", p: "331" },
+    { c: "ba", q: "A patient \"oriented × 4\" can correctly state:", o: ["Person, place, time and situation", "Name, age, address and phone number", "Their four main medications", "Mother's name, father's name, birth date and city"], e: "Normal sensorium: aware of self, location, date and situation, documented as oriented × 4.", p: "316" },
+    { c: "ba", q: "Which is an EARLY (mild to moderate) sign of hypoxemia?", o: ["Tachycardia and restlessness", "Bradycardia", "Hypotension", "Coma"], e: "Mild to moderate: tachypnea, dyspnea, tachycardia, mild hypertension, restlessness, disorientation, headache. Bradycardia, hypotension and coma come late.", p: "902" },
+    { c: "ba", q: "Digital clubbing is most associated with:", o: ["Chronic hypoxemia or chronic lung disease", "Acute asthma attack", "Hyperventilation", "Dehydration"], e: "Clubbing (painless enlargement of the fingertips) develops with chronic hypoxemia; in a COPD patient it suggests another problem such as cancer or bronchiectasis.", p: "333" },
+
+    // ---------- Humidity & Bland Aerosol ----------
+    { c: "hu", q: "Oxygen by nasal cannula should be humidified when the flow is above:", o: ["4 L/min", "1 L/min", "8 L/min", "15 L/min"], e: "Dry gas above 4 L/min to the adult upper airway causes heat and water loss. At 4 L/min or less, a bubble humidifier is not recommended.", p: "809" },
+    { c: "hu", q: "The isothermic saturation boundary (ISB) is normally located:", o: ["About 5 cm below the carina", "In the nose", "At the vocal cords", "In the alveoli only"], e: "The ISB is where inspired gas reaches 37 °C and 100% RH (BTPS), normally about 5 cm below the carina.", p: "809" },
+    { c: "hu", q: "Fully saturated gas at body temperature (37 °C) holds about how much water vapor?", o: ["44 mg/L", "10 mg/L", "20 mg/L", "100 mg/L"], e: "BTPS absolute humidity is about 44 mg/L (water vapor pressure 47 mm Hg).", p: "810" },
+    { c: "hu", q: "When the upper airway is bypassed by an ET tube, gas delivered to the trachea should be about:", o: ["32–35 °C, 100% RH, 34–40 mg/L", "20–22 °C, 50% RH, 10 mg/L", "Room temperature and dry", "45 °C, 100% RH"], e: "Egan Table 39.1: trachea/carina 32–35 °C, 100% RH, 34–40 mg/L.", p: "810" },
+    { c: "hu", q: "A bubble humidifier's pop-off valve releases pressures greater than:", o: ["2 psi", "50 psi", "0.5 psi", "20 psi"], e: "The gravity- or spring-loaded pop-off prevents the bottle from bursting if the flow path is blocked.", p: "812" },
+    { c: "hu", q: "You pinch the O2 tubing near the patient and the bubble humidifier's pop-off sounds. This means:", o: ["The system is leak free", "The humidifier is broken", "The water level is too low", "The flow is set too low"], e: "If the pop-off sounds, the system is leak free. No sound may mean a leak or a faulty pop-off.", p: "812" },
+    { c: "hu", q: "Unheated bubble humidifiers provide about how much absolute humidity?", o: ["15–20 mg/L", "44 mg/L", "60–70 mg/L", "Less than 1 mg/L"], e: "Unheated bubble humidifiers provide roughly 15–20 mg/L, and output falls as flow rises.", p: "812" },
+    { c: "hu", q: "Which are the two PRIMARY indications for humidity therapy?", o: ["Humidifying dry medical gases and overcoming a bypassed upper airway", "Treating pneumonia and asthma", "Lowering fever and thinning blood", "Increasing FiO2 and PaCO2"], e: "Box 39.1. Secondary indications include thick or bloody secretions, temperature below 32 °C and high minute volume.", p: "810" },
+    { c: "hu", q: "Which is a sign that a patient is breathing gas that is too dry?", o: ["Thick, dehydrated secretions", "Increased lung compliance", "Decreased airway resistance", "Lower work of breathing"], e: "Dry gas causes thick secretions, more airway resistance and work of breathing, substernal pain and airway dryness.", p: "810" },
+    { c: "hu", q: "What is the most common device used to generate bland aerosol?", o: ["Large-volume jet nebulizer", "Bubble humidifier", "Dry powder inhaler", "Heat-moisture exchanger"], e: "Large-volume jet nebulizers are pneumatically powered and have a variable air-entrainment port to change FiO2.", p: "823" },
+    { c: "hu", q: "A patient develops bronchospasm during bland water aerosol therapy. What should you do first?", o: ["Stop the treatment, give O2 and get a bronchodilator", "Increase the aerosol output", "Switch to hypotonic saline", "Continue and reassess in 8 hours"], e: "Stop immediately, give O2 and start bronchodilator therapy. If bland aerosol must continue, isotonic 0.9% saline is better tolerated than water.", p: "827" },
+    { c: "hu", q: "Cool bland aerosol (mist) is used to treat:", o: ["Upper airway swelling such as croup or post-extubation edema", "Pulmonary edema", "Pneumothorax", "Hypothermia"], e: "Cool, humidified gas treats upper airway inflammation from croup, epiglottitis and post-extubation edema.", p: "810" },
+    { c: "hu", q: "Sputum induction typically uses which solution?", o: ["3% hypertonic saline", "Sterile water", "0.45% saline", "Albuterol"], e: "Egan's sputum-induction procedure fills the nebulizer with 3% sterile saline.", p: "832" },
+    { c: "hu", q: "Condensation (rainout) in large-bore aerosol tubing should be:", o: ["Drained into a waste container, away from the patient", "Drained back into the nebulizer reservoir", "Left alone", "Drained toward the patient"], e: "Drain condensate away from the patient and never back into the reservoir, to avoid contamination.", p: "813" },
+
+    // ---------- Medical Gas Therapy ----------
+    { c: "mg", q: "Which is NOT one of Egan's clinical objectives of oxygen therapy?", o: ["Raise the PaCO2", "Correct documented or suspected acute hypoxemia", "Decrease symptoms of chronic hypoxemia", "Decrease the workload hypoxemia places on the heart and lungs"], e: "The three objectives: correct acute hypoxemia, decrease symptoms of chronic hypoxemia, and decrease cardiopulmonary workload.", p: "901" },
+    { c: "mg", q: "A commonly used threshold for hypoxemia on room air is a PaO2 less than:", o: ["55–60 mm Hg", "80–100 mm Hg", "100–120 mm Hg", "30 mm Hg"], e: "PaO2 < 55–60 mm Hg or SaO2 < 87–90% on room air.", p: "901" },
+    { c: "mg", q: "Why must a simple mask run at 5 L/min or more?", o: ["Below 5 L/min the mask acts as dead space and the patient rebreathes CO2", "The mask will fall off", "The FiO2 will exceed 100%", "The humidifier won't work"], e: "At flows below 5 L/min, exhaled CO2 builds up in the mask.", p: "910" },
+    { c: "mg", q: "What FiO2 range does Egan list for a simple mask (5–10 L/min)?", o: ["35–50%", "22–40%", "60–80%", "90–100%"], e: "Simple mask: 5–10 L/min, FiO2 35–50%, variable.", p: "906" },
+    { c: "mg", q: "What FiO2 range does Egan list for an adult nasal cannula?", o: ["22–40%", "35–50%", "60–80%", "Exactly 21%"], e: "Nasal cannula: 0.25–6 L/min, FiO2 22–40%, variable.", p: "906" },
+    { c: "mg", q: "A non-rebreathing mask should run at a minimum of what flow?", o: ["10 L/min, enough that the bag doesn't collapse on inspiration", "2 L/min", "5 L/min", "Flow doesn't matter with a reservoir"], e: "Non-rebreathing mask: minimum 10 L/min to prevent bag collapse, FiO2 60–80%.", p: "906" },
+    { c: "mg", q: "A patient pulled from a house fire is awake but short of breath. Which O2 device is best?", o: ["Non-rebreathing mask", "Nasal cannula at 2 L/min", "Air-entrainment mask at 28%", "Simple mask at 3 L/min"], e: "Smoke inhalation and suspected CO poisoning need the highest FiO2 available; a non-rebreather is the go-to for emergencies needing high FiO2.", p: "906" },
+    { c: "mg", q: "A COPD patient in unstable condition needs a precise, low FiO2. Which device fits best?", o: ["Air-entrainment (Venturi) mask", "Non-rebreathing mask", "Simple mask", "Partial rebreathing mask"], e: "The air-entrainment mask delivers a fixed, precise FiO2 of 24–50%; Egan's best use is unstable patients needing precise low FiO2.", p: "907" },
+    { c: "mg", q: "What is the key difference between a partial rebreathing mask and a non-rebreathing mask?", o: ["The non-rebreather has one-way valves", "The partial rebreather has no reservoir bag", "The non-rebreather needs no O2 flow", "There is no difference"], e: "Both have a 1-L reservoir bag; one-way valves on the non-rebreather prevent rebreathing and air dilution.", p: "910" },
+    { c: "mg", q: "How long will a full E cylinder (2,200 psi) last at 2 L/min?", o: ["308 minutes", "154 minutes", "616 minutes", "88 minutes"], e: "2,200 psi × 0.28 L/psi = 616 L; 616 ÷ 2 = 308 min (about 5 h 8 min).", p: "886" },
+    { c: "mg", q: "An E cylinder reads 1,000 psi. How long will it last at 10 L/min?", o: ["28 minutes", "280 minutes", "56 minutes", "10 minutes"], e: "1,000 × 0.28 = 280 L; 280 ÷ 10 = 28 min.", p: "886" },
+    { c: "mg", q: "An E cylinder reads 1,500 psi. How long will it last at 6 L/min?", o: ["70 minutes", "35 minutes", "250 minutes", "90 minutes"], e: "1,500 × 0.28 = 420 L; 420 ÷ 6 = 70 min.", p: "886" },
+    { c: "mg", q: "What is the cylinder factor for an E cylinder?", o: ["0.28 L/psi", "0.16 L/psi", "3.14 L/psi", "2.41 L/psi"], e: "D = 0.16, E = 0.28, G = 2.41, H and K = 3.14 (Egan Table 41.4).", p: "886" },
+    { c: "mg", q: "Egan's leading theory for oxygen-induced hypoventilation in some COPD patients is:", o: ["Suppression of the hypoxic drive", "Oxygen directly paralyzes the diaphragm", "Oxygen causes bronchospasm", "Oxygen lowers the hemoglobin"], e: "Raising blood O2 quiets the peripheral chemoreceptors these patients rely on; disrupted V/Q balance also raises dead space and PaCO2. It is not typical of most COPD patients.", p: "903" },
+    { c: "mg", q: "A hypoxemic COPD patient retains CO2. What should you do about oxygen?", o: ["Give it, using controlled low-flow O2, and monitor closely", "Withhold all oxygen", "Give 100% by non-rebreather and walk away", "Only give oxygen if the patient asks"], e: "Supplemental O2 should never be withheld from hypoxemic patients. Give controlled O2 and watch mental status and blood gases.", p: "903" },
+    { c: "mg", q: "Egan says a significant risk of absorption atelectasis exists when FiO2 is greater than:", o: ["0.50", "0.21", "0.30", "0.35"], e: "High FiO2 washes out nitrogen, so alveoli can collapse as oxygen is absorbed.", p: "903" },
+    { c: "mg", q: "To reduce the risk of retinopathy of prematurity, an infant's PaO2 should be kept below:", o: ["80 mm Hg", "120 mm Hg", "50 mm Hg", "200 mm Hg"], e: "The American Academy of Pediatrics recommends keeping arterial PO2 in infants below 80 mm Hg.", p: "903" },
+    { c: "mg", q: "Egan's general oxygenation goal is:", o: ["PaO2 55–80 mm Hg or SpO2 88–95%", "PaO2 over 150 mm Hg", "SpO2 100% at all times", "PaO2 30–40 mm Hg"], e: "Avoid both hypoxemia and hyperoxemia: PaO2 55–80 torr or SpO2 88–95%.", p: "903" },
+
+    // ---------- Lung Expansion & Airway Care ----------
+    { c: "le", q: "The best candidate for incentive spirometry is:", o: ["An alert patient after upper abdominal surgery", "An unconscious patient on a ventilator", "A patient with a VC of 5 mL/kg", "A patient who cannot follow instructions"], e: "Box 43.1: upper abdominal or thoracic surgery, surgery in COPD patients, existing atelectasis, and restrictive defects from quadriplegia or a weak diaphragm.", p: "934" },
+    { c: "le", q: "Incentive spirometry is contraindicated if the patient's vital capacity is less than:", o: ["10 mL/kg", "30 mL/kg", "50 mL/kg", "There is no minimum"], e: "The patient must be able to deep breathe effectively: VC > 10 mL/kg or IC > 1/3 of predicted.", p: "934" },
+    { c: "le", q: "During incentive spirometry, the patient should hold the deep breath for about:", o: ["5–10 seconds", "1 second", "30 seconds", "60 seconds"], e: "A sustained maximal inspiration with a hold of about 5–10 seconds.", p: "934" },
+    { c: "le", q: "How often does Egan recommend incentive spirometry maneuvers?", o: ["At least 5–10 every hour", "Once a day", "100 per hour", "Only when short of breath"], e: "Healthy people sigh about six times an hour; IS should ensure a minimum of 5–10 maneuvers each hour.", p: "935" },
+    { c: "le", q: "A patient doing incentive spirometry feels dizzy and tingly. The most likely cause is:", o: ["Hyperventilation and respiratory alkalosis", "Hypoxemia from the device", "Barotrauma", "Infection"], e: "Box 43.3 hazards: hyperventilation and respiratory alkalosis, pain, barotrauma, bronchospasm, fatigue.", p: "934" },
+    { c: "le", q: "Chest physiotherapy and postural drainage are most indicated for:", o: ["A cystic fibrosis patient with large amounts of sputum", "A patient with a dry, nonproductive cough", "A patient with a stable pneumothorax", "A patient with uncontrolled hypertension"], e: "Copious secretions the patient can't clear (especially > 25–30 mL/day) and disorders with retained secretions: CF, bronchiectasis, ciliary dyskinesia.", p: "949" },
+    { c: "le", q: "Each postural drainage position is generally held for:", o: ["3–15 minutes", "10–20 seconds", "1 hour", "Exactly 30 seconds"], e: "Positions are held 3–15 minutes, longer in special situations such as CF.", p: "949" },
+    { c: "le", q: "Chest vibration should be performed while the patient:", o: ["Exhales", "Inhales", "Holds a breath", "Coughs"], e: "Vibration is applied only during exhalation, helping move secretions toward the central airways.", p: "Review sheet" },
+    { c: "le", q: "Manual percussion over a lung segment is typically done for:", o: ["3–5 minutes, avoiding bony prominences", "30 seconds directly over the spine", "20 minutes over the sternum", "Only over bare skin"], e: "Percuss in a circular pattern for 3–5 minutes, avoiding tender areas, surgical sites, chest tubes, clavicles, spine and sternum.", p: "953" },
+    { c: "le", q: "The head-down (Trendelenburg) position is contraindicated with:", o: ["Intracranial pressure over 20 mm Hg", "Pneumonia in the lower lobes", "Cystic fibrosis", "Bronchiectasis"], e: "Also uncontrolled hypertension, distended abdomen, recent esophageal surgery and high aspiration risk.", p: "951" },
+    { c: "le", q: "A Flutter valve is a type of:", o: ["Oscillating positive expiratory pressure (OPEP) device", "Incentive spirometer", "Metered-dose inhaler spacer", "Bubble humidifier"], e: "As the patient exhales, a steel ball creates PEP plus airway vibrations that loosen mucus. OPEP frequencies range from about 10–23 Hz.", p: "958" },
+    { c: "le", q: "PEP therapy uses an expiratory pressure of about:", o: ["10–20 cm H2O", "1–2 cm H2O", "50–60 cm H2O", "100 cm H2O"], e: "PEP devices mobilize secretions with expiratory pressure of 10–20 cm H2O.", p: "950" },
+    { c: "le", q: "According to Egan's 13th edition, adult suction pressure should be:", o: ["Less than 200 mm Hg, at the lowest effective level", "Exactly 300 mm Hg", "Greater than 250 mm Hg", "As high as the regulator allows"], e: "Egan: less than 200 mm Hg for adults, less than 120 mm Hg for children and infants. Many labs still teach −100 to −120 for adults, so check with your instructor.", p: "744" },
+    { c: "le", q: "What size suction catheter should be used for an adult with an 8.0 mm ET tube?", o: ["12 Fr", "16 Fr", "8 Fr", "20 Fr"], e: "Less than 50% of the inner diameter: 8.0 × 3 = 24 Fr, × 0.5 = 12 Fr.", p: "744" },
+    { c: "le", q: "Each suctioning pass should last no longer than:", o: ["15 seconds", "5 seconds", "30 seconds", "60 seconds"], e: "Total suction time should be kept under 15 seconds to limit hypoxemia.", p: "746" },
+    { c: "le", q: "Before suctioning an adult, Egan suggests delivering:", o: ["100% O2 for 30–60 seconds", "Room air for 2 minutes", "100% O2 for 10 minutes", "Nothing; preoxygenation is not needed"], e: "Preoxygenate with 100% O2 for 30–60 s (raise FiO2 by 10% in neonates). Reoxygenate for at least 1 minute afterward.", p: "745" },
+    { c: "le", q: "During suctioning, the patient's heart rate suddenly drops. The most likely cause is:", o: ["Vagal nerve stimulation", "Hyperoxygenation", "Too small a catheter", "Fluid overload"], e: "Bradycardia during suctioning comes from vagal stimulation. Remove the catheter and raise the O2.", p: "746" },
+    { c: "le", q: "On chest X-ray, the tip of a properly placed ET tube should be:", o: ["3–5 cm above the carina", "At the carina", "In the right mainstem bronchus", "Just below the vocal cords"], e: "Ideal position: 3–5 cm above the carina.", p: "756" },
+    { c: "le", q: "After intubation you hear gurgling over the epigastrium with bagging. This suggests:", o: ["Esophageal intubation", "Correct tracheal placement", "Right mainstem intubation", "A cuff leak only"], e: "Gurgling over the stomach means air is going into the esophagus. Remove and reintubate.", p: "757" },
+    { c: "le", q: "Breath sounds are decreased on the LEFT only after intubation. The most likely problem is:", o: ["Right mainstem intubation; withdraw the tube slightly", "Esophageal intubation", "Left mainstem intubation", "The tube is too high"], e: "The tube has slipped into the right mainstem. Slowly withdraw while listening for left-side breath sounds to return.", p: "757" },
+    { c: "le", q: "Exhaled CO2 reads near zero right after intubating a patient in cardiac arrest. You should conclude:", o: ["It may be a false negative from no pulmonary blood flow", "The tube is definitely in the esophagus", "The detector is always accurate", "The tube is in the right mainstem"], e: "With no perfusion, little CO2 reaches the lungs. CO2 rises once effective compressions begin.", p: "758" },
+    { c: "le", q: "Average depth at the teeth for a properly placed oral ET tube in a man is:", o: ["21–23 cm", "10–12 cm", "28–30 cm", "15–17 cm"], e: "Men 21–23 cm; women about 2 cm less. Depth alone cannot confirm placement.", p: "757" },
+    { c: "le", q: "Which method gives final confirmation of ET tube position?", o: ["Chest X-ray", "Fogging in the tube", "Patient's skin color", "Tube depth at the teeth"], e: "Bedside checks (breath sounds, chest rise, exhaled CO2) come first; a chest X-ray confirms the tip position.", p: "756" },
+
+    // ---------- Aerosol Drug Therapy ----------
+    { c: "ad", q: "A patient is in acute bronchospasm. Which device should you avoid?", o: ["Dry powder inhaler (DPI)", "Small volume nebulizer (SVN)", "MDI with a valved holding chamber", "MDI with a spacer"], e: "A DPI needs a strong inspiratory flow that a patient in severe obstruction may not reach. Use an SVN or MDI with spacer.", p: "847" },
+    { c: "ad", q: "A passive dry powder inhaler requires an inspiratory flow of about:", o: ["40–60 L/min or more", "5–10 L/min", "200 L/min", "No flow is needed"], e: "Patients must generate 40–60 L/min, so children under 5 and patients in severe obstruction often can't use DPIs.", p: "847" },
+    { c: "ad", q: "With an MDI, when should the patient press the canister?", o: ["At the start of a slow, deep inhalation", "At the end of exhalation, before inhaling", "After holding the breath", "During a fast, forceful inhalation"], e: "Breathe out normally, then actuate as a slow breath in (< 0.5 L/s) begins, and continue to total lung capacity.", p: "843" },
+    { c: "ad", q: "After inhaling an MDI dose, the patient should hold their breath for:", o: ["Up to 10 seconds", "1 second", "30 seconds", "No breath hold"], e: "Hold for up to 10 seconds, then relax and breathe normally.", p: "843" },
+    { c: "ad", q: "How long should a patient wait between MDI puffs?", o: ["About 1 minute", "No wait", "10 minutes", "1 hour"], e: "Wait 1 minute between puffs so the canister can recover normal output.", p: "843" },
+    { c: "ad", q: "With the open-mouth MDI technique, the inhaler is held about:", o: ["4 cm (two finger-widths) from the mouth", "Touching the teeth", "30 cm from the mouth", "Inside the mouth past the tongue"], e: "Box 40.2: open mouth wide, tongue down, MDI about 4 cm away.", p: "843" },
+    { c: "ad", q: "Why should a patient rinse their mouth after an inhaled corticosteroid?", o: ["To prevent oral thrush (candidiasis) and voice changes", "To make the drug work faster", "To prevent tachycardia", "To remove the propellant taste only"], e: "Steroid deposited in the mouth causes thrush and dysphonia. Egan also says steroid MDIs should always be used with a spacer or VHC.", p: "844" },
+    { c: "ad", q: "What gas flow does Egan recommend for a small volume nebulizer?", o: ["6–10 L/min (per drug label)", "1–2 L/min", "15–20 L/min", "25 L/min"], e: "Box 40.6: set gas flow to 6–10 L/min per the manufacturer label.", p: "853" },
+    { c: "ad", q: "When is a small volume nebulizer treatment finished?", o: ["When the nebulizer begins to sputter", "After exactly 2 minutes", "When the patient feels better", "After the first visible mist"], e: "Continue until the nebulizer sputters, then rinse with sterile water and air dry.", p: "853" },
+    { c: "ad", q: "What is the usual adult albuterol dose by small volume nebulizer?", o: ["2.5 mg", "25 mg", "0.25 mg", "250 mg"], e: "Albuterol SVN: 2.5 mg (0.5 mL of 0.5% solution, or a unit dose), tid to qid.", p: "723" },
+    { c: "ad", q: "Each puff of an albuterol HFA MDI delivers:", o: ["90 mcg", "17 mcg", "500 mcg", "2.5 mg"], e: "Albuterol MDI: 90 mcg/puff, usually 2 puffs.", p: "723" },
+    { c: "ad", q: "What is the adult nebulized dose of ipratropium (Atrovent)?", o: ["500 mcg (0.5 mg)", "2.5 mg", "90 mcg", "50 mg"], e: "Ipratropium SVN: 0.02% solution, 500 mcg tid–qid. MDI: 17 mcg/puff, 2 puffs qid.", p: "727" },
+    { c: "ad", q: "Ipratropium bromide belongs to which drug class?", o: ["Anticholinergic (antimuscarinic) bronchodilator", "Short-acting beta-2 agonist", "Inhaled corticosteroid", "Leukotriene modifier"], e: "It blocks acetylcholine at muscarinic receptors. Onset 15–30 min, duration about 6 h.", p: "727" },
+    { c: "ad", q: "Which drug is the rescue (reliever) medication for acute bronchospasm?", o: ["Albuterol", "Salmeterol", "Fluticasone", "Montelukast"], e: "Albuterol is a short-acting beta-2 agonist with onset in about 15 min. The others are controllers.", p: "723" },
+    { c: "ad", q: "Why should salmeterol (Serevent) never be used as a rescue inhaler?", o: ["It is a long-acting agent with a slow onset (about 20 min)", "It is an antibiotic", "It is only given IV", "It causes immediate sedation"], e: "Salmeterol is a LABA: onset 20 min, peak 3–5 h, duration 12 h. It is for maintenance.", p: "723" },
+    { c: "ad", q: "A DuoNeb (nebulized combination) contains:", o: ["Ipratropium 0.5 mg + albuterol 2.5 mg", "Fluticasone + salmeterol", "Budesonide + formoterol", "Cromolyn + albuterol"], e: "Egan Table 36.3: SVN ipratropium 0.5 mg and albuterol 2.5 mg.", p: "727" },
+    { c: "ad", q: "What is the usual adult dose of montelukast (Singulair)?", o: ["One 10-mg tablet daily", "2 puffs of 90 mcg", "2.5 mg by nebulizer", "500 mcg tid"], e: "Montelukast is an oral leukotriene modifier: 10 mg once daily for adults.", p: "735" },
+    { c: "ad", q: "A peak flow meter measures:", o: ["The fastest airflow during a forced exhalation after a full breath", "Total lung capacity", "Arterial oxygen saturation", "Inspiratory muscle strength"], e: "Peak expiratory flow (L/min) reflects large-airway narrowing and is used to monitor asthma.", p: "518" },
+    { c: "ad", q: "An asthmatic's peak flow is 70% of personal best. Which zone is this?", o: ["Yellow", "Green", "Red", "Normal"], e: "Egan: green 80–100%, yellow 60–80% (possible exacerbation, step up treatment), red < 60% (medical alert).", p: "518" },
+    { c: "ad", q: "An asthmatic's peak flow is 45% of personal best. Which zone is this?", o: ["Red", "Yellow", "Green", "Normal"], e: "Below 60% of personal best is the red zone and signals a medical alert.", p: "518" },
+    { c: "ad", q: "Why do we measure peak flow before and after a bronchodilator treatment?", o: ["To assess the patient's response to the treatment", "To measure oxygen levels", "To check for pneumothorax", "To calculate the drug dose"], e: "Egan's SVN procedure starts and ends with assessment, including change in peak flow or %FEV1.", p: "853" },
+    { c: "ad", q: "When tracking peak flow trends, the patient should:", o: ["Use the same peak flow meter each time", "Switch meters often for accuracy", "Only measure during attacks", "Record the lowest of three blows"], e: "Readings vary between meters, so always use the same meter. Record the highest of three tries.", p: "862" },
+    { c: "ad", q: "Which is correct for a dry powder inhaler?", o: ["Don't exhale into it; inhale deeply and forcefully", "Shake it well before each dose", "Inhale slowly over 6 seconds", "Use it with a spacer"], e: "Exhaling into a DPI loses drug. Load upright, exhale away, seal lips and inhale deeply and forcefully (> 60 L/min).", p: "847" }
+  ];
+
+  // ---------- state ----------
+  var selected = {};
+  CHAPTERS.forEach(function (c) { selected[c.id] = true; });
+  var count = 25;
+  var run = null; // { items: [...], i, correct, answers: [] }
+  var STORE = "rsp121-quiz-v1";
+
+  function load() { try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch (e) { return {}; } }
+  function save(d) { try { localStorage.setItem(STORE, JSON.stringify(d)); } catch (e) {} }
+
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function chapterName(id) { for (var i = 0; i < CHAPTERS.length; i++) if (CHAPTERS[i].id === id) return CHAPTERS[i].name; return id; }
+  function pageLabel(p) { return /^[0-9]/.test(p) ? "Egan p. " + p : (p === "CDC" ? "CDC guideline (not in Egan)" : "From your review sheet"); }
+
+  function show(id) {
+    ["start", "quiz", "results"].forEach(function (s) { $(s).classList.toggle("hidden", s !== id); });
+    $("homeBtn").classList.toggle("hidden", id === "start");
+    window.scrollTo(0, 0);
+  }
+
+  // ---------- start screen ----------
+  function buildChips() {
+    var box = $("chips"); box.innerHTML = "";
+    var all = el("button", "chip", "All chapters"); all.type = "button";
+    var allOn = CHAPTERS.every(function (c) { return selected[c.id]; });
+    all.setAttribute("aria-pressed", allOn ? "true" : "false");
+    all.addEventListener("click", function () {
+      var on = !CHAPTERS.every(function (c) { return selected[c.id]; });
+      CHAPTERS.forEach(function (c) { selected[c.id] = on; });
+      buildChips();
+    });
+    box.appendChild(all);
+    CHAPTERS.forEach(function (c) {
+      var n = BANK.filter(function (q) { return q.c === c.id; }).length;
+      var b = el("button", "chip"); b.type = "button";
+      b.appendChild(document.createTextNode(c.name + " "));
+      b.appendChild(el("span", "n", String(n)));
+      b.setAttribute("aria-pressed", selected[c.id] ? "true" : "false");
+      b.addEventListener("click", function () { selected[c.id] = !selected[c.id]; buildChips(); });
+      box.appendChild(b);
+    });
+    updateHint();
+  }
+  function pool() { return BANK.filter(function (q) { return selected[q.c]; }); }
+  function updateHint() {
+    var n = pool().length;
+    var take = count === 0 ? n : Math.min(count, n);
+    $("poolHint").textContent = n ? take + " of " + n + " available questions" : "Pick at least one chapter";
+    $("startBtn").disabled = n === 0;
+    var d = load();
+    $("bestLine").textContent = d.last ? "Last quiz: " + d.last.score + "/" + d.last.total + " (" + d.last.pct + "%) on " + d.last.date + "." : "";
+  }
+  Array.prototype.forEach.call($("countSeg").querySelectorAll("button"), function (b) {
+    b.addEventListener("click", function () {
+      count = parseInt(b.getAttribute("data-n"), 10);
+      Array.prototype.forEach.call($("countSeg").querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      updateHint();
+    });
+  });
+
+  function begin(questions) {
+    var items = shuffle(questions).map(function (q) {
+      var order = shuffle(q.o.map(function (_, i) { return i; }));
+      return { q: q, order: order };
+    });
+    run = { items: items, i: 0, correct: 0, answers: [] };
+    show("quiz");
+    render();
+  }
+  $("startBtn").addEventListener("click", function () {
+    var p = pool();
+    var take = count === 0 ? p.length : Math.min(count, p.length);
+    begin(shuffle(p).slice(0, take));
+  });
+
+  // ---------- quiz ----------
+  function render() {
+    var it = run.items[run.i], q = it.q, total = run.items.length;
+    $("pText").textContent = (run.i + 1) + " / " + total;
+    $("pBar").style.width = (run.i / total * 100) + "%";
+    $("sText").textContent = run.correct + " correct";
+    $("qTag").textContent = chapterName(q.c);
+    $("qText").textContent = q.q;
+    var box = $("opts"); box.innerHTML = "";
+    it.order.forEach(function (oi, k) {
+      var b = el("button", "opt"); b.type = "button";
+      b.appendChild(el("span", "k", String(k + 1)));
+      b.appendChild(el("span", null, q.o[oi]));
+      b.addEventListener("click", function () { answer(k); });
+      box.appendChild(b);
+    });
+    var fb = $("fb"); fb.className = "feedback hidden"; fb.innerHTML = "";
+    $("nextBtn").disabled = true;
+    $("nextBtn").textContent = run.i === total - 1 ? "See results" : "Next";
+    var first = box.querySelector(".opt"); if (first) first.focus({ preventScroll: true });
+  }
+
+  function answer(k) {
+    var it = run.items[run.i];
+    if (run.answers[run.i] != null) return;
+    var chosen = it.order[k];
+    var ok = chosen === 0;
+    run.answers[run.i] = chosen;
+    if (ok) run.correct++;
+    var btns = $("opts").querySelectorAll(".opt");
+    Array.prototype.forEach.call(btns, function (b, j) {
+      b.disabled = true;
+      if (it.order[j] === 0) b.classList.add("correct");
+      else if (j === k) b.classList.add("wrong");
+    });
+    var fb = $("fb");
+    fb.className = "feedback" + (ok ? "" : " bad");
+    fb.innerHTML = "";
+    fb.appendChild(el("strong", null, ok ? "Correct." : "Not quite. Answer: " + it.q.o[0]));
+    fb.appendChild(document.createTextNode(it.q.e));
+    fb.appendChild(el("span", "src", pageLabel(it.q.p)));
+    $("sText").textContent = run.correct + " correct";
+    $("nextBtn").disabled = false;
+    $("nextBtn").focus({ preventScroll: true });
+  }
+
+  function next() {
+    if (run.answers[run.i] == null) return;
+    if (run.i < run.items.length - 1) { run.i++; render(); }
+    else finish();
+  }
+  $("nextBtn").addEventListener("click", next);
+
+  document.addEventListener("keydown", function (e) {
+    if ($("quiz").classList.contains("hidden")) return;
+    if (e.key >= "1" && e.key <= "4") { var k = parseInt(e.key, 10) - 1; if (k < run.items[run.i].order.length) { e.preventDefault(); answer(k); } }
+    else if (e.key === "Enter" && run.answers[run.i] != null) { e.preventDefault(); next(); }
+  });
+
+  // ---------- results ----------
+  function finish() {
+    var total = run.items.length, pct = Math.round(run.correct / total * 100);
+    show("results");
+    $("ring").style.setProperty("--p", pct);
+    $("ringPct").textContent = pct + "%";
+    $("rHead").textContent = pct >= 90 ? "Excellent work" : pct >= 80 ? "Nicely done" : pct >= 70 ? "Getting there" : "Keep studying";
+    $("rSub").textContent = run.correct + " of " + total + " correct";
+
+    var by = {};
+    run.items.forEach(function (it, i) {
+      var c = it.q.c; by[c] = by[c] || { r: 0, t: 0 };
+      by[c].t++; if (run.answers[i] === 0) by[c].r++;
+    });
+    var body = $("breakBody"); body.innerHTML = "";
+    CHAPTERS.forEach(function (c) {
+      if (!by[c.id]) return;
+      var tr = el("tr");
+      tr.appendChild(el("td", null, c.name));
+      var td = el("td", "num");
+      var p = Math.round(by[c.id].r / by[c.id].t * 100);
+      td.appendChild(document.createTextNode(by[c.id].r + "/" + by[c.id].t));
+      var m = el("span", "mini"); var f = el("i"); f.style.width = p + "%"; m.appendChild(f); td.appendChild(m);
+      tr.appendChild(td); body.appendChild(tr);
+    });
+
+    var missed = run.items.filter(function (it, i) { return run.answers[i] !== 0; });
+    var box = $("missed"); box.innerHTML = "";
+    $("missWrap").classList.toggle("hidden", missed.length === 0);
+    $("retryMissed").classList.toggle("hidden", missed.length === 0);
+    run.items.forEach(function (it, i) {
+      if (run.answers[i] === 0) return;
+      var d = el("div", "miss");
+      d.appendChild(el("div", "mq", it.q.q));
+      var a = el("div", "ma");
+      a.appendChild(document.createTextNode("You chose: "));
+      a.appendChild(el("span", "y", it.q.o[run.answers[i]]));
+      a.appendChild(el("br"));
+      a.appendChild(document.createTextNode("Correct: "));
+      a.appendChild(el("span", "c", it.q.o[0]));
+      d.appendChild(a);
+      d.appendChild(el("div", "me", it.q.e + " (" + pageLabel(it.q.p) + ")"));
+      box.appendChild(d);
+    });
+    run.missed = missed.map(function (it) { return it.q; });
+
+    var dd = load();
+    dd.last = { score: run.correct, total: total, pct: pct, date: new Date().toLocaleDateString() };
+    save(dd);
+  }
+  $("retryMissed").addEventListener("click", function () { if (run && run.missed && run.missed.length) begin(run.missed); });
+  $("again").addEventListener("click", function () { show("start"); updateHint(); });
+  $("homeBtn").addEventListener("click", function () { show("start"); updateHint(); });
+
+  buildChips();
+})();
+</script>
+</body>
+</html>
